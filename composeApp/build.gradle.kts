@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -29,6 +30,15 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            // Ktor (Android engine)
+            implementation(libs.ktor.client.okhttp)
+
+            // Koin (Android helpers)
+            implementation(libs.koin.android)
+        }
+        iosMain.dependencies {
+            // Ktor (iOS engine)
+            implementation(libs.ktor.client.darwin)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -39,6 +49,21 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            // Ktor core
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.contentNegotiation)
+            implementation(libs.ktor.serialization.json)
+            implementation(libs.ktor.client.logging)
+
+            // Serialization JSON
+            implementation(libs.kotlinx.serialization.json)
+
+            // Koin (shared)
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+
+            implementation(libs.kamel.image)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -56,6 +81,13 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
+
+        // Read from local.properties or ~/.gradle/gradle.properties
+        val tmdbKey = providers.gradleProperty("TMDB_API_KEY").orNull ?: ""
+        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbKey\"")
+    }
+    buildFeatures {
+        buildConfig = true
     }
     packaging {
         resources {

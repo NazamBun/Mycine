@@ -4,5 +4,8 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+    <!-- TMDB API Key -->
+    <key>TMDB_API_KEY</key>
+    <string>54e32b669ae3fb1ffa63f164f28135b5</string>
 </dict>
 </plist>
