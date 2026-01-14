@@ -16,7 +16,8 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun HomeScreen(
     state: HomeUiState,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onMovieClick: (movieId: Int) -> Unit
 ) {
     when {
         state.isLoading -> Box(
@@ -31,7 +32,7 @@ fun HomeScreen(
             onRetry = onRetry
         )
 
-        else -> MoviesContent(state = state)
+        else -> MoviesContent(state = state, onMovieClick = onMovieClick)
     }
 }
 
@@ -51,7 +52,10 @@ private fun ErrorContent(
 }
 
 @Composable
-private fun MoviesContent(state: HomeUiState) {
+private fun MoviesContent(
+    state: HomeUiState,
+    onMovieClick: (movieId: Int) -> Unit
+) {
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Text(
             text = stringResource(Res.string.home_title_trending),
@@ -61,7 +65,7 @@ private fun MoviesContent(state: HomeUiState) {
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(state.movies) { movie ->
-                MovieRow(movie)
+                MovieRow(movie = movie, onClick = onMovieClick)
             }
         }
     }

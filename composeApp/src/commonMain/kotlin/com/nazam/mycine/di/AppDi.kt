@@ -7,8 +7,11 @@ import com.nazam.mycine.feature.movies.data.mapper.MovieMapper
 import com.nazam.mycine.feature.movies.data.remote.MovieApi
 import com.nazam.mycine.feature.movies.data.repository.MovieRepositoryImpl
 import com.nazam.mycine.feature.movies.domain.repository.MovieRepository
+import com.nazam.mycine.feature.movies.domain.usecase.GetMovieDetailsUseCase
+import com.nazam.mycine.feature.movies.domain.usecase.GetMovieReviewsUseCase
 import com.nazam.mycine.feature.movies.domain.usecase.GetTrendingMoviesUseCase
 import com.nazam.mycine.feature.movies.presentation.HomeViewModel
+import com.nazam.mycine.feature.movies.presentation.details.DetailsViewModel
 import io.ktor.client.HttpClient
 import org.koin.core.context.startKoin
 import org.koin.dsl.module
@@ -28,5 +31,9 @@ private val appModule = module {
     single<MovieRepository> { MovieRepositoryImpl(get(), get()) }
 
     factory { GetTrendingMoviesUseCase(get()) }
+    factory { GetMovieDetailsUseCase(get()) }
+    factory { GetMovieReviewsUseCase(get()) }
+
     factory { HomeViewModel(get()) }
+    factory { DetailsViewModel(get(), get()) }
 }

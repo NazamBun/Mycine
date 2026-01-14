@@ -1,5 +1,6 @@
 package com.nazam.mycine.feature.movies.presentation.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -9,9 +10,14 @@ import androidx.compose.ui.unit.dp
 import com.nazam.mycine.feature.movies.domain.model.Movie
 
 @Composable
-fun MovieRow(movie: Movie) {
+fun MovieRow(
+    movie: Movie,
+    onClick: (movieId: Int) -> Unit
+) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick(movie.id) },
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         MoviePoster(posterUrl = movie.posterUrl)

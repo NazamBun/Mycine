@@ -5,8 +5,14 @@ import androidx.compose.runtime.collectAsState
 import org.koin.compose.koinInject
 
 @Composable
-fun HomeRoute() {
+fun HomeRoute(
+    onMovieClick: (movieId: Int) -> Unit
+) {
     val vm: HomeViewModel = koinInject()
     val state = vm.state.collectAsState().value
-    HomeScreen(state = state, onRetry = vm::load)
+    HomeScreen(
+        state = state,
+        onRetry = vm::load,
+        onMovieClick = onMovieClick
+    )
 }
